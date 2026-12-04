@@ -2,6 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:url value="/assets/css/agenda.css" var="cssUrl"/>
 <c:url value="/reunioes/nova" var="novaUrl"/>
+<c:url value="/reunioes/convidados" var="gerenciarUrl"/>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -60,6 +61,7 @@
             <p class="security-note">O token administrativo permite acesso privilegiado à reunião. Compartilhe apenas o acesso público com os participantes.</p>
         </div>
 
+        <a class="secondary-link" href="${gerenciarUrl}">Gerenciar convidados</a>
         <a class="primary-button button-link" href="${novaUrl}">
             Criar outra reunião <span aria-hidden="true">→</span>
         </a>
