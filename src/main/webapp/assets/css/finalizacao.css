@@ -1,0 +1,248 @@
+.fin-page {
+    min-height: 100vh;
+    background: #f3f6fa;
+    color: #172840;
+}
+
+.fin-header {
+    background: linear-gradient(115deg, #0e2039, #173c5a);
+    color: #fff;
+}
+
+.fin-header-inner {
+    width: min(100%, 1080px);
+    margin: auto;
+    padding: 21px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.fin-back {
+    color: #c6f4eb;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.fin-main {
+    width: min(100%, 1030px);
+    margin: auto;
+    padding: 42px 26px 80px;
+}
+
+.fin-intro {
+    margin-bottom: 27px;
+}
+
+.fin-intro h1 {
+    margin: 7px 0;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1px;
+}
+
+.fin-intro p,
+.fin-meeting p {
+    color: #64748b;
+}
+
+.fin-meeting,
+.fin-card {
+    background: #fff;
+    border: 1px solid #e1e8f0;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.fin-meeting h2 {
+    margin: 6px 0;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.fin-meeting p {
+    margin: 0;
+}
+
+.fin-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.fin-fieldset legend {
+    margin: 16px 0;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.fin-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 13px;
+}
+
+.fin-slot {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 13px;
+    cursor: pointer;
+    background: #fcfdff;
+}
+
+.fin-slot:hover,
+.fin-slot:focus-within {
+    border-color: #13a998;
+    background: #f2fbf8;
+}
+
+.fin-slot:has(input:checked) {
+    border-color: #079989;
+    background: #e9f9f4;
+}
+
+.fin-slot input {
+    accent-color: #079989;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.fin-slot-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #60748a;
+    font-size: 13px;
+}
+
+.fin-slot-info strong {
+    color: #172840;
+    font-size: 18px;
+}
+
+.fin-warning {
+    margin-top: 27px;
+    padding: 20px;
+    background: #fff8e8;
+    border: 1px solid #ecd8aa;
+    border-radius: 12px;
+    color: #825e20;
+}
+
+.fin-warning p {
+    margin: 5px 0 9px;
+    font-size: 13px;
+}
+
+.fin-warning a {
+    color: #825e20;
+    font-weight: 750;
+}
+
+.fin-confirm-input {
+    margin-top: 24px;
+    max-width: 350px;
+}
+
+.fin-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.fin-submit {
+    border: 0;
+    background: #0e2039;
+    color: #fff;
+    border-radius: 9px;
+    padding: 14px 20px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.fin-submit:hover {
+    background: #173c5a;
+}
+
+.fin-actions a,
+.fin-footer a {
+    color: #087c71;
+    text-decoration: none;
+    font-weight: 750;
+}
+
+.fin-success,
+.fin-confirmed {
+    background: #eaf9f1;
+    border-color: #b5e8d3;
+    color: #176b53;
+}
+
+.fin-success {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.fin-check {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #0a956f;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.fin-confirmed h2 {
+    color: #176b53;
+}
+
+.fin-confirmed-slot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 19px;
+    background: white;
+    border-radius: 12px;
+    color: #395b50;
+}
+
+.fin-confirmed-slot strong {
+    font-size: 21px;
+}
+
+.fin-footer {
+    margin-top: 25px;
+}
+
+@media (max-width: 680px) {
+    .fin-header-inner {
+        padding: 18px;
+    }
+
+    .fin-main {
+        padding: 26px 16px 60px;
+    }
+
+    .fin-meeting,
+    .fin-card {
+        padding: 23px 19px;
+    }
+
+    .fin-slots {
+        grid-template-columns: 1fr;
+    }
+}

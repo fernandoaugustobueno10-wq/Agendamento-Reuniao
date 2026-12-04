@@ -86,7 +86,12 @@
             </c:when>
 
             <c:otherwise>
-                <section class="guests-meeting">
+                <a class="guests-results-link"
+   href="${pageContext.request.contextPath}/reunioes/finalizar">
+    Escolher horário definitivo
+</a>
+
+<section class="guests-meeting">
     <a class="guests-results-link"
        href="${pageContext.request.contextPath}/reunioes/resultado">
         Consultar resultados da reunião

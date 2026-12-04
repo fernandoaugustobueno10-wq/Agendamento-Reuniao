@@ -34,6 +34,10 @@
 
 <div class="results-hero">
     <div class="results-hero-inner">
+    <a class="results-finalize-link"
+       href="${pageContext.request.contextPath}/reunioes/finalizar">
+        Escolher horário definitivo
+    </a>
         <span class="results-eyebrow">
             PAINEL ADMINISTRATIVO
         </span>
