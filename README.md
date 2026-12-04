@@ -91,3 +91,26 @@ para conhecer os critérios de organização, segurança
 e empacotamento do sistema.
 
 <!-- FIM_COMMIT_24 -->
+<!-- INICIO_COMMIT_25 -->
+
+## Entrega final do projeto
+
+A documentação para a entrega acadêmica está disponível em:
+
+- [Documentação da entrega final](docs/entrega-final.md)
+- [Roteiro de apresentação ao professor](docs/roteiro-apresentacao.md)
+- [Validação completa do sistema](docs/validacao-commit23.md)
+- [Revisão de qualidade do repositório](docs/revisao-qualidade.md)
+
+Para executar a conferência final:
+
+```powershell
+.\scripts\validar-entrega-final.ps1
+```
+
+A consulta de resultados na implementação atual exige
+uma sessão administrativa autorizada.
+
+O modo de e-mail `console` não realiza entregas reais.
+
+<!-- FIM_COMMIT_25 -->
