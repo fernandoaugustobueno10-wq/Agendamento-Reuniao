@@ -87,6 +87,10 @@
 
             <c:otherwise>
                 <section class="guests-meeting">
+    <a class="guests-results-link"
+       href="${pageContext.request.contextPath}/reunioes/resultado">
+        Consultar resultados da reunião
+    </a>
                     <div class="guests-meeting-heading">
                         <div>
                             <span class="eyebrow dark">REUNIÃO SELECIONADA</span>

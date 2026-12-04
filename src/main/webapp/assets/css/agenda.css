@@ -769,3 +769,20 @@ a {
         min-width: 620px;
     }
 }
+.guests-results-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background: #e7f7f2;
+    color: #087c71;
+    border: 1px solid #bde6dc;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.guests-results-link:hover {
+    background: #d5f2e8;
+}
