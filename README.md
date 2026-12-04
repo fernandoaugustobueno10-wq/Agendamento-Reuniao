@@ -56,3 +56,22 @@ A rota `/reunioes/resultado` exige autenticação administrativa na implementaç
 O modo `EMAIL_MODE=console` simula o processamento dos convites sem realizar entregas e sem registrar os tokens no console.
 
 <!-- FIM_GUIA_COMMIT_21 -->
+
+<!-- INICIO_COMMIT_22 -->
+
+## Segurança de produção
+
+O sistema inclui regras adicionais de segurança
+quando `APP_ENV=production`.
+
+Consulte [Segurança de produção](docs/seguranca-producao.md)
+para configurar MySQL com privilégios mínimos,
+TLS verificado e cookies de sessão seguros.
+
+Para verificar as configurações locais:
+
+```powershell
+.\scripts\auditar-seguranca.ps1
+```
+
+<!-- FIM_COMMIT_22 -->

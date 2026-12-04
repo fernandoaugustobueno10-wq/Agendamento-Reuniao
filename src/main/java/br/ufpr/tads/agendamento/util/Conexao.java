@@ -45,6 +45,16 @@ public final class Conexao {
                     "Driver JDBC do MySQL nao encontrado.", e);
         }
 
-        return DriverManager.getConnection(url, usuario, senha);
+        PoliticaAmbiente.validarBanco(
+                usuario,
+                banco,
+                System.getenv("APP_ENV"));
+
+        return DriverManager.getConnection(
+                PoliticaAmbiente.urlJdbc(
+                        url,
+                        System.getenv("APP_ENV")),
+                usuario,
+                senha);
     }
 }
