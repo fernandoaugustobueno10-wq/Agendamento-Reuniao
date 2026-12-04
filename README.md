@@ -75,3 +75,19 @@ Para verificar as configurações locais:
 ```
 
 <!-- FIM_COMMIT_22 -->
+
+<!-- INICIO_COMMIT_24 -->
+
+## Revisão de qualidade do repositório
+
+Antes da entrega final, execute a auditoria:
+
+```powershell
+.\scripts\auditar-repositorio.ps1
+```
+
+Consulte o [guia de revisão de qualidade](docs/revisao-qualidade.md)
+para conhecer os critérios de organização, segurança
+e empacotamento do sistema.
+
+<!-- FIM_COMMIT_24 -->

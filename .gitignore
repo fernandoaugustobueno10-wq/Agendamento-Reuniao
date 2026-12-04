@@ -1,2 +1,23 @@
-﻿
+
 /target/
+
+# Protecao de arquivos locais e sensiveis
+.env.*
+*.p12
+*.pfx
+*.jks
+*.pem
+*.key
+*.keystore
+*.kdbx
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.dump
+*.sql.gz
+*.hprof
+hs_err_pid*
+Thumbs.db
+.DS_Store
+.env
