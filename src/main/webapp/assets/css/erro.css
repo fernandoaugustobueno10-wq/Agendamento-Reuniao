@@ -1,0 +1,126 @@
+* {
+    box-sizing: border-box;
+}
+
+body.erro-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #f2f6fa;
+    color: #162840;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.erro-header {
+    background: linear-gradient(110deg, #0e2039, #173c5a);
+    color: #fff;
+}
+
+.erro-header-inner {
+    width: min(100%, 1050px);
+    margin: 0 auto;
+    padding: 23px 25px;
+}
+
+.erro-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    text-decoration: none;
+}
+
+.erro-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #1ac6b0;
+    color: #0e2039;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.erro-brand-dot {
+    color: #1ac6b0;
+}
+
+.erro-main {
+    width: min(100%, 800px);
+    margin: 0 auto;
+    padding: 75px 25px;
+}
+
+.erro-card {
+    padding: 48px;
+    border: 1px solid #e0e8f0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 20px 65px rgba(18,37,62,.055);
+}
+
+.erro-etiqueta {
+    color: #0c9285;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.erro-codigo {
+    margin-top: 18px;
+    font-size: 80px;
+    line-height: 1.15;
+    font-weight: 850;
+    letter-spacing: -4px;
+    color: #193f60;
+}
+
+.erro-card h1 {
+    margin: 13px 0 10px;
+    font-size: clamp(26px, 4vw, 36px);
+    letter-spacing: -.8px;
+}
+
+.erro-card p {
+    max-width: 540px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #64758b;
+}
+
+.erro-acoes {
+    display: flex;
+    margin-top: 27px;
+}
+
+.erro-inicio {
+    display: inline-flex;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: #0e2039;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.erro-inicio:hover {
+    background: #174466;
+}
+
+@media (max-width: 650px) {
+    .erro-main {
+        padding: 35px 15px;
+    }
+
+    .erro-card {
+        padding: 32px 23px;
+    }
+
+    .erro-codigo {
+        font-size: 65px;
+    }
+}

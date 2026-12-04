@@ -1,7 +1,6 @@
-
 package br.ufpr.tads.agendamento.service;
 
-public class ConsoleEmailService implements EmailService {
+public final class ConsoleEmailService implements EmailService {
 
     @Override
     public void enviar(
@@ -9,20 +8,17 @@ public class ConsoleEmailService implements EmailService {
             String assunto,
             String mensagem) {
 
-        System.out.println(
-                "=== SIMULACAO DE E-MAIL ===");
+        if (destinatario == null || destinatario.isBlank()
+                || assunto == null || assunto.isBlank()
+                || mensagem == null || mensagem.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Dados do convite incompletos.");
+        }
 
         System.out.println(
-                "Destinatario: " + destinatario);
-
-        System.out.println(
-                "Assunto: " + assunto);
-
-        System.out.println(
-                "Mensagem:\n" + mensagem);
-
-        System.out.println(
-                "=== FIM DA SIMULACAO ===");
+                "SIMULACAO: convite processado. "
+                + "Nenhum e-mail foi enviado.");
     }
 
     @Override
