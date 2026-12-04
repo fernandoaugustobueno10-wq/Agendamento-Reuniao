@@ -1,0 +1,249 @@
+.delete-page {
+    min-height: 100vh;
+    background: #f3f6fa;
+    color: #172840;
+}
+
+.delete-header {
+    background: linear-gradient(115deg, #0e2039, #173c5a);
+    color: #fff;
+}
+
+.delete-header-inner {
+    max-width: 1080px;
+    margin: auto;
+    padding: 21px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.delete-back {
+    color: #bff4e9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.delete-back:hover {
+    text-decoration: underline;
+}
+
+.delete-main {
+    width: min(100%, 950px);
+    margin: auto;
+    padding: 45px 25px 90px;
+}
+
+.delete-heading {
+    margin-bottom: 28px;
+}
+
+.delete-eyebrow {
+    color: #b43a37;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+}
+
+.delete-heading h1 {
+    margin: 8px 0 7px;
+    font-size: clamp(31px, 4vw, 42px);
+    letter-spacing: -1px;
+}
+
+.delete-heading p {
+    margin: 0;
+    color: #64748b;
+}
+
+.delete-card {
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 13px 36px rgba(12, 32, 55, .045);
+}
+
+.delete-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.delete-section-title h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+}
+
+.delete-section-title p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.delete-meeting {
+    padding: 24px;
+    margin-bottom: 23px;
+    border: 1px solid #dde6ef;
+    border-radius: 13px;
+    background: #f7f9fc;
+}
+
+.delete-meeting-label {
+    color: #77869a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.delete-meeting h3 {
+    margin: 6px 0 3px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.delete-meeting p {
+    color: #64748b;
+    margin: 0;
+}
+
+.delete-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 15px;
+    color: #53677e;
+    font-size: 13px;
+}
+
+.delete-warning {
+    padding: 23px;
+    border: 1px solid #f0c4be;
+    border-radius: 13px;
+    background: #fff3f1;
+    color: #86362f;
+}
+
+.delete-warning strong {
+    font-size: 15px;
+}
+
+.delete-warning p {
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+.delete-warning ul {
+    padding-left: 22px;
+    margin: 11px 0 13px;
+}
+
+.delete-warning li {
+    margin: 7px 0;
+}
+
+.delete-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 26px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.delete-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #b43a37;
+}
+
+.delete-confirm {
+    margin-top: 22px;
+}
+
+.delete-confirm label {
+    display: block;
+    margin-bottom: 9px;
+}
+
+.delete-confirm input {
+    display: block;
+    width: min(100%, 330px);
+    padding: 13px 14px;
+    border: 1px solid #d2dde8;
+    border-radius: 9px;
+    font: inherit;
+}
+
+.delete-confirm input:focus {
+    outline: 3px solid rgba(180,58,55,.15);
+    border-color: #b43a37;
+}
+
+.delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 23px;
+    margin-top: 29px;
+}
+
+.delete-button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 19px;
+    background: #b33732;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #902925;
+}
+
+.delete-cancel {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 750;
+}
+
+.delete-error {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 20px;
+    padding: 15px 18px;
+    border: 1px solid #f0c4be;
+    border-radius: 11px;
+    background: #fff0ee;
+    color: #9d322c;
+}
+
+@media (max-width: 680px) {
+    .delete-header-inner {
+        padding: 18px;
+    }
+
+    .delete-main {
+        padding: 30px 16px 70px;
+    }
+
+    .delete-card {
+        padding: 23px 19px;
+    }
+
+    .delete-meeting,
+    .delete-warning {
+        padding: 19px;
+    }
+
+    .delete-button {
+        width: 100%;
+    }
+}

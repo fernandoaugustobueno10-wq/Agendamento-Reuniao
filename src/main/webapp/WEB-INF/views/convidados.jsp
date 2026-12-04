@@ -91,6 +91,22 @@
     Escolher horário definitivo
 </a>
 
+<section class="guests-danger-zone">
+    <div>
+        <span class="guests-danger-label">ZONA DE PERIGO</span>
+        <h3>Excluir reunião</h3>
+        <p>
+            Remove permanentemente a reunião,
+            os convidados e as respostas.
+        </p>
+    </div>
+
+    <a class="guests-delete-link"
+       href="${pageContext.request.contextPath}/reunioes/excluir">
+        Excluir reunião
+    </a>
+</section>
+
 <section class="guests-meeting">
     <a class="guests-results-link"
        href="${pageContext.request.contextPath}/reunioes/resultado">
