@@ -1,116 +1,180 @@
 
-# Sistema de Agendamento de Reuniões
+# Agendamento de Reuniões
 
-Projeto desenvolvido para a disciplina de Linguagem de Programação Orientada a Objetos II (LPOO2), do curso de Tecnologia em Análise e Desenvolvimento de Sistemas da Universidade Federal do Paraná (UFPR).
+**Sistema web em Java para organizar reuniões a partir da disponibilidade dos participantes.**
 
-## Integrantes
+O proponente cadastra uma reunião, define possíveis datas e horários e convida outras pessoas. Cada participante registra sua disponibilidade individualmente, e o sistema organiza as respostas para apoiar a escolha do horário definitivo.
 
-- Fernando Augusto Bueno Canquerini — GRR20254201
-- Matheus Gabriel Lino e Silva — GRR20251192
+Projeto desenvolvido na disciplina de **Linguagem de Programação Orientada a Objetos II (LPOO2)**, do curso de **Tecnologia em Análise e Desenvolvimento de Sistemas da Universidade Federal do Paraná (UFPR)**.
 
-## Objetivo
+## Funcionalidades
 
-Desenvolver uma aplicação Web para facilitar o agendamento de reuniões, permitindo que participantes informem suas disponibilidades e que o organizador selecione o horário mais adequado.
+- **Criação de reuniões:** título, descrição, local, proponente e intervalo de datas.
+- **Geração automática de horários:** por **dia**, **períodos do dia** ou **intervalos de horas**, conforme a configuração da reunião.
+- **Gerenciamento de convidados:** cadastro de participantes e geração de links individuais.
+- **Registro de disponibilidade:** respostas **SIM**, **TALVEZ** e **NÃO**, com possibilidade de atualização enquanto a reunião estiver aberta.
+- **Apuração:** visualização e classificação dos horários conforme as respostas registradas.
+- **Finalização:** escolha de um horário definitivo, com bloqueio de alterações posteriores.
+- **Exclusão:** remoção de uma reunião e dos dados relacionados, mediante autorização e confirmação.
+- **Convites por e-mail:** simulação local e implementação de envio SMTP configurável.
 
-## Tecnologias previstas
+### Fluxo de utilização
 
-- Java 17
-- Maven
-- Jakarta Servlet
-- JSP
-- JDBC
-- MySQL
-- HTML, CSS e JavaScript
-- Apache Tomcat 10
+```text
+Criar reunião
+      |
+Gerar opções de horários
+      |
+Cadastrar convidados e compartilhar convites
+      |
+Participantes respondem SIM / TALVEZ / NÃO
+      |
+Consultar resultados
+      |
+Definir horário final
+```
 
-## Organização
+## Tecnologias
 
-O projeto será desenvolvido em camadas, separando apresentação, controle, regras de negócio e persistência.
+| Tecnologia | Aplicação no projeto |
+| --- | --- |
+| **Java 17** | Lógica de negócio e backend |
+| **Jakarta Servlets + JSP/JSTL** | Requisições HTTP e páginas web |
+| **JDBC + MySQL 8** | Persistência relacional |
+| **Maven** | Dependências, testes e empacotamento WAR |
+| **Apache Tomcat 10.1** | Execução da aplicação web |
+| **JUnit 5** | Testes automatizados |
+| **Jakarta Mail / Angus Mail** | Integração de e-mail SMTP |
+| **Git + GitHub** | Versionamento e colaboração |
 
-## Desenvolvimento
+## Arquitetura
 
-O sistema será implementado gradualmente, com commits organizados por funcionalidade.
+O projeto separa responsabilidades entre interface, controle das requisições, regras de negócio e persistência.
 
-<!-- INICIO_GUIA_COMMIT_21 -->
+```text
+Navegador
+   |
+   v
+JSP (interface)
+   |
+   v
+Servlets (requisições HTTP)
+   |
+   v
+Services (validações e regras de negócio)
+   |
+   v
+DAOs JDBC (consultas parametrizadas)
+   |
+   v
+MySQL (armazenamento)
+```
 
-## Guia de instalação e manutenção
+As classes em `model` representam os objetos do domínio; `util/Conexao.java` gerencia a abertura das conexões JDBC. A persistência usa **PreparedStatement**, e operações relacionadas utilizam **transações** para preservar a consistência dos dados.
 
-A documentação técnica atualizada está organizada nos arquivos abaixo.
+### Estrutura principal
+
+```text
+banco/                       Scripts SQL
+src/main/java/br/ufpr/tads/agendamento/
+  model/                     Entidades e enumerações
+  dao/                       Interfaces e implementações JDBC
+  service/                   Regras de negócio
+  servlet/                   Controladores HTTP
+  security/                  Recursos de segurança
+  util/                      Conexão e utilitários
+src/main/webapp/             JSP, CSS, JavaScript e configuração web
+src/test/java/               Testes automatizados
+docs/                        Documentação técnica
+scripts/                     Verificações e validações
+pom.xml                      Configuração Maven
+```
+
+## Qualidade e segurança
+
+A implementação contempla validação de entradas no backend, consultas SQL parametrizadas, separação entre tokens individuais e administrativos, controle de sessão e proteção CSRF em operações sensíveis. Também utiliza transações e verificações de integridade para evitar operações inconsistentes.
+
+As credenciais do MySQL e do SMTP são obtidas de **variáveis de ambiente**, sem necessidade de colocá-las no código-fonte. O ambiente `production` possui regras adicionais de configuração, descritas em [`docs/seguranca-producao.md`](docs/seguranca-producao.md).
+
+> **Nota:** as verificações locais não equivalem a uma auditoria de segurança de produção. Uma publicação pública exige configuração adequada de HTTPS, banco de dados, certificados, permissões e proteção dos tokens.
+
+## Testes
+
+Na última validação local, o projeto apresentou **39 testes unitários aprovados, sem falhas ou erros**, com **BUILD SUCCESS** e geração do arquivo WAR.
+
+```powershell
+mvn clean test
+mvn clean package
+```
+
+Há também testes de integração e concorrência, que devem utilizar **exclusivamente** o banco `agendamento_reunioes_test`. As instruções estão em [`docs/validacao-commit23.md`](docs/validacao-commit23.md).
+
+## Como executar localmente
+
+### Pré-requisitos
+
+- JDK 17 e Maven;
+- MySQL 8, acessível em `127.0.0.1:3306`;
+- Apache Tomcat 10.1;
+- Git.
+
+### 1. Clonar o projeto
+
+```powershell
+git clone https://github.com/fernandoaugustobueno10-wq/Agendamento-Reuniao.git
+cd Agendamento-Reuniao
+```
+
+### 2. Preparar o banco
+
+Execute o arquivo [`banco/schema.sql`](banco/schema.sql) no MySQL Workbench. Ele contém a estrutura do banco `agendamento_reunioes`.
+
+### 3. Configurar o ambiente
+
+No **mesmo PowerShell que será utilizado para iniciar o Tomcat**:
+
+```powershell
+$env:APP_ENV = "development"
+$env:DB_NAME = "agendamento_reunioes"
+$env:DB_USER = "root"  # Apenas para desenvolvimento local
+
+$senha = Read-Host "Senha do MySQL" -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $senha).Password
+Remove-Variable senha
+
+$env:EMAIL_MODE = "console"
+```
+
+O modo `console` **não envia e-mails reais**. Para uso em produção, configure um usuário de banco com permissões restritas e as demais variáveis conforme [`docs/configuracao-ambiente.md`](docs/configuracao-ambiente.md).
+
+### 4. Compilar e implantar
+
+```powershell
+mvn clean package
+```
+
+O arquivo `target/agendamento-reuniao.war` deve ser copiado para a pasta `webapps` do Tomcat 10.1. Inicie o Tomcat no ambiente configurado no passo anterior.
+
+Abra:
+
+**http://localhost:8080/agendamento-reuniao/reunioes/nova**
+
+Para o procedimento detalhado de instalação e atualização do WAR, consulte [`docs/instalacao-windows.md`](docs/instalacao-windows.md).
+
+## Documentação complementar
 
 | Documento | Conteúdo |
-|---|---|
-| [Instalação no Windows](docs/instalacao-windows.md) | JDK, Maven, MySQL, Tomcat e implantação |
-| [Configuração de ambiente](docs/configuracao-ambiente.md) | Banco de dados, SMTP, sessões e segurança |
-| [Solução de problemas](docs/solucao-de-problemas.md) | Erros comuns e diagnóstico |
-| [Testes automatizados](docs/testes.md) | Testes unitários, integração e concorrência |
-| [Acessibilidade](docs/acessibilidade.md) | Navegação por teclado e testes de interface |
+| --- | --- |
+| [Instalação no Windows](docs/instalacao-windows.md) | MySQL, Maven e Tomcat |
+| [Configuração de ambiente](docs/configuracao-ambiente.md) | Credenciais e envio de e-mails |
+| [Segurança de produção](docs/seguranca-producao.md) | Restrições e cuidados de implantação |
+| [Validação do sistema](docs/validacao-commit23.md) | Testes automatizados e fluxo manual |
+| [Revisão de qualidade](docs/revisao-qualidade.md) | Organização e auditoria do repositório |
+| [Roteiro de apresentação](docs/roteiro-apresentacao.md) | Explicação técnica das funcionalidades |
 
-O ambiente local pode ser verificado executando:
+## Autores
 
-```powershell
-.\scripts\verificar-ambiente.ps1
-```
+- **Fernando Augusto Bueno Canquerini** — GRR20254201
+- **Matheus Gabriel Lino e Silva** — GRR20251192
 
-A rota `/reunioes/resultado` exige autenticação administrativa na implementação atual.
-
-O modo `EMAIL_MODE=console` simula o processamento dos convites sem realizar entregas e sem registrar os tokens no console.
-
-<!-- FIM_GUIA_COMMIT_21 -->
-
-<!-- INICIO_COMMIT_22 -->
-
-## Segurança de produção
-
-O sistema inclui regras adicionais de segurança
-quando `APP_ENV=production`.
-
-Consulte [Segurança de produção](docs/seguranca-producao.md)
-para configurar MySQL com privilégios mínimos,
-TLS verificado e cookies de sessão seguros.
-
-Para verificar as configurações locais:
-
-```powershell
-.\scripts\auditar-seguranca.ps1
-```
-
-<!-- FIM_COMMIT_22 -->
-
-<!-- INICIO_COMMIT_24 -->
-
-## Revisão de qualidade do repositório
-
-Antes da entrega final, execute a auditoria:
-
-```powershell
-.\scripts\auditar-repositorio.ps1
-```
-
-Consulte o [guia de revisão de qualidade](docs/revisao-qualidade.md)
-para conhecer os critérios de organização, segurança
-e empacotamento do sistema.
-
-<!-- FIM_COMMIT_24 -->
-<!-- INICIO_COMMIT_25 -->
-
-## Entrega final do projeto
-
-A documentação para a entrega acadêmica está disponível em:
-
-- [Documentação da entrega final](docs/entrega-final.md)
-- [Roteiro de apresentação ao professor](docs/roteiro-apresentacao.md)
-- [Validação completa do sistema](docs/validacao-commit23.md)
-- [Revisão de qualidade do repositório](docs/revisao-qualidade.md)
-
-Para executar a conferência final:
-
-```powershell
-.\scripts\validar-entrega-final.ps1
-```
-
-A consulta de resultados na implementação atual exige
-uma sessão administrativa autorizada.
-
-O modo de e-mail `console` não realiza entregas reais.
-
-<!-- FIM_COMMIT_25 -->
+Desenvolvido como projeto acadêmico na **UFPR — Tecnologia em Análise e Desenvolvimento de Sistemas**.
