@@ -38,6 +38,13 @@ public final class Conexao {
                 + "?connectionTimeZone=UTC"
                 + "&characterEncoding=UTF-8";
 
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException(
+                    "Driver JDBC do MySQL nao encontrado.", e);
+        }
+
         return DriverManager.getConnection(url, usuario, senha);
     }
 }
