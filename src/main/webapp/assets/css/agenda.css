@@ -786,3 +786,86 @@ a {
 .guests-results-link:hover {
     background: #d5f2e8;
 }
+.guests-invite-copy {
+    display: block;
+    margin-top: 7px;
+    padding: 7px 11px;
+    border: 1px solid #bee0dc;
+    border-radius: 7px;
+    background: #eaf8f4;
+    color: #087c71;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.guests-invite-copy:hover {
+    background: #d8f3ec;
+}
+
+.guests-mail-actions {
+    margin-top: 22px;
+    padding: 23px;
+    border: 1px solid #c6e6de;
+    border-radius: 14px;
+    background: #f4fcf9;
+}
+
+.guests-mail-actions h3 {
+    margin: 0 0 8px;
+    color: #183d40;
+    font-size: 19px;
+}
+
+.guests-mail-actions p {
+    color: #577376;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.guests-mail-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    color: #294a4d;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.guests-mail-confirm input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: #087c71;
+}
+
+.guests-mail-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 19px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #0e2039;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.guests-mail-send:hover {
+    background: #173c5a;
+}
+
+@media (max-width: 650px) {
+    .guests-mail-actions {
+        padding: 17px;
+    }
+
+    .guests-mail-send {
+        width: 100%;
+    }
+}

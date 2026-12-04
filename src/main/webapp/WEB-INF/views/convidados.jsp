@@ -242,6 +242,15 @@
                                                         data-token="<c:out value='${p.token}'/>">
                                                     Copiar token
                                                 </button>
+                                                <button type="button"
+                                                        class="guests-invite-copy"
+                                                        data-token="<c:out value='${p.token}'/>"
+                                                        data-nome="<c:out value='${p.nome}'/>"
+                                                        data-email="<c:out value='${p.email}'/>"
+                                                        data-reuniao="<c:out value='${reuniao.titulo}'/>"
+                                                        data-url="<c:out value='${pageContext.request.contextPath}'/>/reunioes/disponibilidade">
+                                                    Copiar convite completo
+                                                </button>
                                             </td>
                                         </tr>
                                     </c:forEach>
@@ -262,7 +271,47 @@
                        href="${pageContext.request.contextPath}/reunioes/disponibilidade">
                         Abrir página de disponibilidade
                     </a>
-                    O envio de convites por e-mail será integrado depois.
+                    <p>
+                        Você já pode copiar convites individuais
+                        ou processar os envios pelo servidor.
+                    </p>
+
+                    <c:if test="${not finalizada}">
+                        <section class="guests-mail-actions">
+                            <h3>Enviar convites pendentes</h3>
+
+                            <p>
+                                No modo de simulação, nenhuma mensagem
+                                é enviada de verdade. Para entregas reais,
+                                o servidor precisa estar configurado em SMTP.
+                            </p>
+
+                            <form method="post"
+                                  action="${pageContext.request.contextPath}/reunioes/enviar-convites">
+
+                                <input type="hidden"
+                                       name="csrfToken"
+                                       value="<c:out value='${csrfToken}'/>">
+
+                                <label class="guests-mail-confirm">
+                                    <input type="checkbox"
+                                           name="confirmacaoEnvio"
+                                           value="ENVIAR"
+                                           required>
+
+                                    <span>
+                                        Confirmo o processamento dos
+                                        convites pendentes desta reunião.
+                                    </span>
+                                </label>
+
+                                <button type="submit"
+                                        class="guests-mail-send">
+                                    Processar convites pendentes
+                                </button>
+                            </form>
+                        </section>
+                    </c:if>
                 </div>
             </c:otherwise>
         </c:choose>
