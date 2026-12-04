@@ -248,8 +248,12 @@
                 <div class="guests-notice">
                     Cada participante possui um token individual.
                     Compartilhe-o apenas com a pessoa correspondente.
-                    O envio de convites e o formulário de disponibilidade
-                    serão integrados nas próximas etapas.
+                    A página de disponibilidade já está disponível.
+                    <a class="secondary-link"
+                       href="${pageContext.request.contextPath}/reunioes/disponibilidade">
+                        Abrir página de disponibilidade
+                    </a>
+                    O envio de convites por e-mail será integrado depois.
                 </div>
             </c:otherwise>
         </c:choose>
