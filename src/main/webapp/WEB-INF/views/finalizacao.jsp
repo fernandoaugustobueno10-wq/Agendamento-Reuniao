@@ -16,6 +16,10 @@
     <title>Finalizar reunião | Agenda</title>
     <link rel="stylesheet" href="${cssBase}">
     <link rel="stylesheet" href="${cssPagina}">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
+    <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
+            defer></script>
 </head>
 <body class="fin-page">
 

@@ -15,6 +15,10 @@
 
     <title>Não foi possível continuar | Agenda</title>
     <link rel="stylesheet" href="${cssErro}">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
+    <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
+            defer></script>
 </head>
 
 <body class="erro-page">

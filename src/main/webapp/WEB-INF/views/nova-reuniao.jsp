@@ -12,6 +12,10 @@
     <title>Nova reunião | Agenda</title>
     <link rel="stylesheet" href="${cssUrl}">
     <script src="${jsUrl}" defer></script>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
+    <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
+            defer></script>
 </head>
 <body>
     <div class="app-shell">

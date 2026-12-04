@@ -10,6 +10,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reunião criada | Agenda</title>
     <link rel="stylesheet" href="${cssUrl}">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
+    <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
+            defer></script>
 </head>
 <body class="success-body">
     <main class="success-card">

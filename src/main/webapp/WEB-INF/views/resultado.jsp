@@ -14,6 +14,10 @@
 
     
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/resultado.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
+    <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
+            defer></script>
 </head>
 
 <body class="resultado-body">
