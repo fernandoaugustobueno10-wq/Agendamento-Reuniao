@@ -30,3 +30,29 @@ O projeto será desenvolvido em camadas, separando apresentação, controle, reg
 ## Desenvolvimento
 
 O sistema será implementado gradualmente, com commits organizados por funcionalidade.
+
+<!-- INICIO_GUIA_COMMIT_21 -->
+
+## Guia de instalação e manutenção
+
+A documentação técnica atualizada está organizada nos arquivos abaixo.
+
+| Documento | Conteúdo |
+|---|---|
+| [Instalação no Windows](docs/instalacao-windows.md) | JDK, Maven, MySQL, Tomcat e implantação |
+| [Configuração de ambiente](docs/configuracao-ambiente.md) | Banco de dados, SMTP, sessões e segurança |
+| [Solução de problemas](docs/solucao-de-problemas.md) | Erros comuns e diagnóstico |
+| [Testes automatizados](docs/testes.md) | Testes unitários, integração e concorrência |
+| [Acessibilidade](docs/acessibilidade.md) | Navegação por teclado e testes de interface |
+
+O ambiente local pode ser verificado executando:
+
+```powershell
+.\scripts\verificar-ambiente.ps1
+```
+
+A rota `/reunioes/resultado` exige autenticação administrativa na implementação atual.
+
+O modo `EMAIL_MODE=console` simula o processamento dos convites sem realizar entregas e sem registrar os tokens no console.
+
+<!-- FIM_GUIA_COMMIT_21 -->
