@@ -1,9 +1,15 @@
+
 package br.ufpr.tads.agendamento.security;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.SessionCookieConfig;
@@ -14,72 +20,132 @@ class ConfiguracaoSessaoListenerTest {
 
     @Test
     void producaoDeveAtivarCookiesSeguros() {
-
-        AtomicBoolean secure = new AtomicBoolean(false);
-        AtomicBoolean httpOnly = new AtomicBoolean(false);
-
-        ServletContext contexto =
-                criarContexto(secure, httpOnly);
+        ContextoSimulado simulado = new ContextoSimulado();
 
         new ConfiguracaoSessaoListener()
-                .configurarCookies(contexto, "production");
+                .configurarCookies(simulado.contexto, "production");
 
-        assertTrue(secure.get());
-        assertTrue(httpOnly.get());
+        assertTrue(simulado.secure.get());
+        assertTrue(simulado.httpOnly.get());
+        assertEquals("Lax", simulado.sameSite.get());
     }
 
     @Test
     void desenvolvimentoDevePreservarConfiguracaoLocal() {
-
-        AtomicBoolean secure = new AtomicBoolean(false);
-        AtomicBoolean httpOnly = new AtomicBoolean(false);
-
-        ServletContext contexto =
-                criarContexto(secure, httpOnly);
+        ContextoSimulado simulado = new ContextoSimulado();
 
         new ConfiguracaoSessaoListener()
-                .configurarCookies(contexto, "development");
+                .configurarCookies(simulado.contexto, "development");
 
-        assertFalse(secure.get());
-        assertFalse(httpOnly.get());
+        assertFalse(simulado.secure.get());
+        assertFalse(simulado.httpOnly.get());
+        assertEquals("Lax", simulado.sameSite.get());
     }
 
-    private ServletContext criarContexto(
-            AtomicBoolean secure,
-            AtomicBoolean httpOnly) {
+    @Test
+    void testesDevemConfigurarSameSite() {
+        ContextoSimulado simulado = new ContextoSimulado();
 
-        SessionCookieConfig cookies =
-                (SessionCookieConfig) Proxy.newProxyInstance(
-                        SessionCookieConfig.class.getClassLoader(),
-                        new Class<?>[] {SessionCookieConfig.class},
-                        (proxy, metodo, argumentos) -> {
+        new ConfiguracaoSessaoListener()
+                .configurarCookies(simulado.contexto, "test");
 
-                            if ("setSecure".equals(metodo.getName())) {
-                                secure.set((Boolean) argumentos[0]);
-                                return null;
-                            }
+        assertEquals("Lax", simulado.sameSite.get());
+        assertFalse(simulado.secure.get());
+    }
 
-                            if ("setHttpOnly".equals(metodo.getName())) {
-                                httpOnly.set((Boolean) argumentos[0]);
-                                return null;
-                            }
+    @Test
+    void ambientePadraoDeveConfigurarSameSite() {
+        ContextoSimulado simulado = new ContextoSimulado();
 
-                            throw new UnsupportedOperationException(
-                                    "Metodo nao esperado.");
-                        });
+        new ConfiguracaoSessaoListener()
+                .configurarCookies(simulado.contexto, null);
 
-        return (ServletContext) Proxy.newProxyInstance(
-                ServletContext.class.getClassLoader(),
-                new Class<?>[] {ServletContext.class},
-                (proxy, metodo, argumentos) -> {
+        assertEquals("Lax", simulado.sameSite.get());
+        assertFalse(simulado.secure.get());
+    }
 
-                    if ("getSessionCookieConfig".equals(
-                            metodo.getName())) {
-                        return cookies;
-                    }
+    @Test
+    void ambienteInvalidoDeveSerRejeitado() {
+        ContextoSimulado simulado = new ContextoSimulado();
 
-                    throw new UnsupportedOperationException(
-                            "Metodo nao esperado.");
-                });
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new ConfiguracaoSessaoListener()
+                        .configurarCookies(
+                                simulado.contexto,
+                                "ambiente-invalido"));
+
+        assertNull(simulado.sameSite.get());
+        assertFalse(simulado.secure.get());
+        assertFalse(simulado.httpOnly.get());
+    }
+
+    private static final class ContextoSimulado {
+
+        private final AtomicBoolean secure =
+                new AtomicBoolean(false);
+
+        private final AtomicBoolean httpOnly =
+                new AtomicBoolean(false);
+
+        private final AtomicReference<String> sameSite =
+                new AtomicReference<>();
+
+        private final ServletContext contexto;
+
+        private ContextoSimulado() {
+
+            SessionCookieConfig cookies =
+                    (SessionCookieConfig) Proxy.newProxyInstance(
+                            SessionCookieConfig.class.getClassLoader(),
+                            new Class<?>[]{SessionCookieConfig.class},
+                            (proxy, metodo, argumentos) -> {
+
+                                switch (metodo.getName()) {
+                                    case "setSecure":
+                                        secure.set(
+                                                (Boolean) argumentos[0]);
+                                        return null;
+
+                                    case "setHttpOnly":
+                                        httpOnly.set(
+                                                (Boolean) argumentos[0]);
+                                        return null;
+
+                                    case "setAttribute":
+                                        String nome =
+                                                (String) argumentos[0];
+
+                                        String valor =
+                                                (String) argumentos[1];
+
+                                        if (!"SameSite".equalsIgnoreCase(nome)) {
+                                            throw new IllegalArgumentException(
+                                                    "Atributo inesperado.");
+                                        }
+
+                                        sameSite.set(valor);
+                                        return null;
+
+                                    default:
+                                        throw new UnsupportedOperationException(
+                                                "Metodo nao esperado.");
+                                }
+                            });
+
+            contexto = (ServletContext) Proxy.newProxyInstance(
+                    ServletContext.class.getClassLoader(),
+                    new Class<?>[]{ServletContext.class},
+                    (proxy, metodo, argumentos) -> {
+
+                        if ("getSessionCookieConfig".equals(
+                                metodo.getName())) {
+                            return cookies;
+                        }
+
+                        throw new UnsupportedOperationException(
+                                "Metodo nao esperado.");
+                    });
+        }
     }
 }
