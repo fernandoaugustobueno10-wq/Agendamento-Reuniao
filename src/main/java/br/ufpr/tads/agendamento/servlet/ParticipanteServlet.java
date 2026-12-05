@@ -4,9 +4,11 @@ package br.ufpr.tads.agendamento.servlet;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import br.ufpr.tads.agendamento.dao.jdbc.ReuniaoDAOImpl;
 import br.ufpr.tads.agendamento.model.Reuniao;
+import br.ufpr.tads.agendamento.security.LimiteTentativasAcesso;
 import br.ufpr.tads.agendamento.service.FinalizacaoService;
 import br.ufpr.tads.agendamento.service.ParticipanteService;
 import jakarta.servlet.ServletException;
@@ -18,6 +20,15 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/reunioes/convidados")
 public class ParticipanteServlet extends HttpServlet {
+
+    private static final int HTTP_MUITAS_TENTATIVAS = 429;
+    private static final Pattern PADRAO_TOKEN_ADMIN = Pattern.compile(
+            "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-"
+            + "[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+            + "[0-9a-fA-F]{12}");
+
+    private final LimiteTentativasAcesso limiteTentativas =
+            new LimiteTentativasAcesso();
 
     private final ParticipanteService participanteService =
             new ParticipanteService();
@@ -160,35 +171,55 @@ public class ParticipanteServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        String tokenAdmin =
-                request.getParameter("tokenAdmin");
+        String origem = request.getRemoteAddr();
+        long esperaSegundos = limiteTentativas.registrarTentativa(origem);
 
-        if (tokenAdmin == null
-                || tokenAdmin.isBlank()) {
+        if (esperaSegundos > 0) {
+            response.setHeader(
+                    "Retry-After", Long.toString(esperaSegundos));
+            response.sendError(
+                    HTTP_MUITAS_TENTATIVAS,
+                    "Muitas tentativas de acesso. Tente novamente mais tarde.");
+            return;
+        }
 
+        String tokenAdmin = request.getParameter("tokenAdmin");
+
+        if (tokenAdmin == null || tokenAdmin.isBlank()) {
             request.setAttribute(
-                    "erro",
-                    "Informe o token administrativo.");
+                    "erro", "Informe o token administrativo.");
+            abrirPagina(request, response);
+            return;
+        }
 
+        if (tokenAdmin.length() > 64) {
+            request.setAttribute(
+                    "erro", "Token administrativo invalido.");
+            abrirPagina(request, response);
+            return;
+        }
+
+        tokenAdmin = tokenAdmin.trim();
+
+        if (!PADRAO_TOKEN_ADMIN.matcher(tokenAdmin).matches()) {
+            request.setAttribute(
+                    "erro", "Token administrativo invalido.");
             abrirPagina(request, response);
             return;
         }
 
         try {
             Reuniao reuniao =
-                    reuniaoDAO.buscarPorTokenAdmin(
-                            tokenAdmin.trim());
+                    reuniaoDAO.buscarPorTokenAdmin(tokenAdmin);
 
             if (reuniao == null) {
-
                 request.setAttribute(
-                        "erro",
-                        "Token administrativo invalido.");
-
+                        "erro", "Token administrativo invalido.");
                 abrirPagina(request, response);
                 return;
             }
 
+            limiteTentativas.registrarSucesso(origem);
             HttpSession sessao = request.getSession();
 
             request.changeSessionId();
@@ -328,6 +359,7 @@ public class ParticipanteServlet extends HttpServlet {
                 request.getContextPath()
                 + "/reunioes/convidados");
     }
+
     private Long obterReuniaoId(HttpSession sessao) {
 
         if (sessao == null) {
