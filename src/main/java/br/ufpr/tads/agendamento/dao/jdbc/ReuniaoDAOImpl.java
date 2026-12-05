@@ -20,6 +20,12 @@ import br.ufpr.tads.agendamento.util.Conexao;
 
 public class ReuniaoDAOImpl implements ReuniaoDAO {
 
+    private static final String COLUNAS_SEM_TOKENS =
+            "id, titulo, descricao, local_reuniao, "
+            + "nome_proponente, email_proponente, "
+            + "data_inicio, data_fim, modo_divisao, "
+            + "hora_inicio, hora_fim, duracao_minutos, criada_em";
+
     @Override
     public void inserir(Reuniao reuniao) throws SQLException {
 
@@ -96,7 +102,8 @@ public class ReuniaoDAOImpl implements ReuniaoDAO {
     @Override
     public Reuniao buscarPorId(Long id) throws SQLException {
 
-        String sql = "SELECT * FROM reuniao WHERE id = ?";
+        String sql = "SELECT " + COLUNAS_SEM_TOKENS
+                + " FROM reuniao WHERE id = ?";
 
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql)) {
@@ -117,8 +124,8 @@ public class ReuniaoDAOImpl implements ReuniaoDAO {
     public Reuniao buscarPorTokenPublico(String token)
             throws SQLException {
 
-        String sql = "SELECT * FROM reuniao "
-                + "WHERE token_publico = ?";
+        String sql = "SELECT " + COLUNAS_SEM_TOKENS
+                + " FROM reuniao WHERE token_publico = ?";
 
         return buscarPorToken(sql, token);
     }
@@ -127,8 +134,8 @@ public class ReuniaoDAOImpl implements ReuniaoDAO {
     public Reuniao buscarPorTokenAdmin(String token)
             throws SQLException {
 
-        String sql = "SELECT * FROM reuniao "
-                + "WHERE token_admin = ?";
+        String sql = "SELECT " + COLUNAS_SEM_TOKENS
+                + " FROM reuniao WHERE token_admin = ?";
 
         return buscarPorToken(sql, token);
     }
@@ -156,8 +163,8 @@ public class ReuniaoDAOImpl implements ReuniaoDAO {
 
         List<Reuniao> reunioes = new ArrayList<>();
 
-        String sql = "SELECT * FROM reuniao "
-                + "ORDER BY criada_em DESC, id DESC";
+        String sql = "SELECT " + COLUNAS_SEM_TOKENS
+                + " FROM reuniao ORDER BY criada_em DESC, id DESC";
 
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql);
@@ -201,12 +208,6 @@ public class ReuniaoDAOImpl implements ReuniaoDAO {
 
         reuniao.setEmailProponente(
                 rs.getString("email_proponente"));
-
-        reuniao.setTokenPublico(
-                rs.getString("token_publico"));
-
-        reuniao.setTokenAdmin(
-                rs.getString("token_admin"));
 
         reuniao.setDataInicio(
                 rs.getDate("data_inicio").toLocalDate());
