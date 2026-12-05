@@ -67,7 +67,10 @@ public class ResultadoServlet extends HttpServlet {
 
                 tokenPublico = tokenPublico.trim();
 
-                if (tokenPublico.isEmpty()) {
+                if (!tokenPublico.matches(
+                        "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-"
+                        + "[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+                        + "[0-9a-fA-F]{12}")) {
                     response.sendError(
                             HttpServletResponse.SC_BAD_REQUEST,
                             "Informe um token publico valido.");
@@ -85,6 +88,10 @@ public class ResultadoServlet extends HttpServlet {
                     return;
                 }
 
+                reuniao.setTokenAdmin(null);
+                reuniao.setTokenPublico(null);
+                reuniao.setEmailProponente(null);
+
             } else {
 
                 HttpSession sessao =
@@ -100,7 +107,7 @@ public class ResultadoServlet extends HttpServlet {
                 Object valor =
                         sessao.getAttribute("adminReuniaoId");
 
-                if (!(valor instanceof Long)) {
+                if (!(valor instanceof Long) || (Long) valor <= 0) {
                     response.sendRedirect(
                             request.getContextPath()
                             + "/reunioes/convidados");
@@ -145,7 +152,8 @@ public class ResultadoServlet extends HttpServlet {
         } catch (SQLException e) {
 
             getServletContext().log(
-                    "Erro ao consultar resultados. SQLState: " + e.getSQLState());
+                    "Erro ao consultar resultados. SQLState: "
+                    + e.getSQLState());
 
             response.sendError(
                     HttpServletResponse.SC_INTERNAL_SERVER_ERROR,

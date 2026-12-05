@@ -1,3 +1,4 @@
+
 # Solução de problemas
 
 ## Maven informa BUILD FAILURE
@@ -76,11 +77,14 @@ acessadas diretamente pelo navegador.
 
 ## Acesso à página de resultados redireciona
 
-A rota `/reunioes/resultado` exige a sessão
-administrativa na versão atual.
+A rota `/reunioes/resultado` pode ser consultada de duas formas:
 
-Acesse primeiro o gerenciamento de convidados e
-autentique-se com o token administrativo da reunião.
+- Com uma sessão administrativa, após autenticação no gerenciamento;
+- Com um token público válido no parâmetro `token`, somente para leitura.
+
+Sem sessão administrativa nem token público válido, o sistema
+redireciona ao gerenciamento ou rejeita a consulta.
+O token administrativo nunca deve ser divulgado publicamente.
 
 ## Erro HTTP 403
 

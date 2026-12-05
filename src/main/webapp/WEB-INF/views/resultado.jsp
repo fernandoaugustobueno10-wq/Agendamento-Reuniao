@@ -12,8 +12,8 @@
 
     <title>Resultados da reunião</title>
 
-    
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/resultado.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/resultado.css">
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/assets/css/acessibilidade.css">
     <script src="${pageContext.request.contextPath}/assets/js/acessibilidade.js"
@@ -21,6 +21,7 @@
 </head>
 
 <body class="resultado-body">
+
 <header class="results-topbar">
     <div class="results-topbar-inner">
         <a class="results-brand"
@@ -29,21 +30,34 @@
             <span>Agenda<span class="results-brand-dot">.</span></span>
         </a>
 
-        <a class="results-back"
-           href="${pageContext.request.contextPath}/reunioes/convidados">
-            Voltar ao gerenciamento
-        </a>
+        <c:if test="${not acessoPublico}">
+            <a class="results-back"
+               href="${pageContext.request.contextPath}/reunioes/convidados">
+                Voltar ao gerenciamento
+            </a>
+        </c:if>
     </div>
 </header>
 
 <div class="results-hero">
     <div class="results-hero-inner">
-    <a class="results-finalize-link"
-       href="${pageContext.request.contextPath}/reunioes/finalizar">
-        Escolher horário definitivo
-    </a>
+
+        <c:if test="${not acessoPublico}">
+            <a class="results-finalize-link"
+               href="${pageContext.request.contextPath}/reunioes/finalizar">
+                Escolher horário definitivo
+            </a>
+        </c:if>
+
         <span class="results-eyebrow">
-            PAINEL ADMINISTRATIVO
+            <c:choose>
+                <c:when test="${acessoPublico}">
+                    CONSULTA PÚBLICA
+                </c:when>
+                <c:otherwise>
+                    PAINEL ADMINISTRATIVO
+                </c:otherwise>
+            </c:choose>
         </span>
 
         <h2>Resultados da reunião</h2>
@@ -191,7 +205,6 @@
                 <div class="tabela-container">
 
                     <table>
-
                         <thead>
                             <tr>
                                 <th>Posição</th>
@@ -270,7 +283,6 @@
                             </c:forEach>
 
                         </tbody>
-
                     </table>
 
                 </div>

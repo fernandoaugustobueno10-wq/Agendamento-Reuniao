@@ -1,3 +1,4 @@
+
 # Entrega final — Agendamento de Reuniões
 
 ## 1. Identificação
@@ -41,8 +42,10 @@ e acompanha as respostas para selecionar o horário final.
 - Simulação de convites em modo console
 - Suporte a SMTP mediante configuração válida
 
-Na implementação atual, a consulta de resultados
-depende de sessão administrativa autorizada.
+A consulta de resultados aceita sessão administrativa autorizada
+ou token público válido. O acesso por token público é apenas
+para leitura dos resultados; a finalização e as alterações
+continuam restritas à sessão administrativa.
 
 ## 4. Arquitetura
 
