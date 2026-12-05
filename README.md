@@ -52,7 +52,7 @@ Escolher o horário definitivo
 Finalizar a reunião
 ```
 
-O sistema permite acompanhar as disponibilidades registradas e comparar os horários disponíveis antes da definição final.
+O sistema permite acompanhar as disponibilidades registradas e comparar os horários antes da definição final.
 
 Após a finalização, novas alterações são bloqueadas conforme as regras de negócio implementadas.
 
@@ -68,17 +68,25 @@ O sistema utiliza essas informações para gerar automaticamente as opções de 
 
 ![Criação de reunião](docs/imagens/01-criacao-reuniao.png)
 
-### 2. Gerenciamento de convidados
+### 2. Reunião criada com sucesso
 
-Após a criação da reunião, o proponente pode cadastrar participantes e organizar os convites.
+Após o cadastro, o sistema apresenta a confirmação da reunião criada e as informações necessárias para acessar suas funcionalidades.
 
-O acesso administrativo permite acompanhar os convidados cadastrados e realizar as operações de gerenciamento autorizadas.
+A reunião recebe identificadores de acesso para gerenciamento e participação.
 
-![Gerenciamento de convidados](docs/imagens/02-gerenciamento-convidados.png)
+![Reunião criada com sucesso](docs/imagens/02-reuniao-criada.png)
 
-### 3. Registro de disponibilidade
+### 3. Gerenciamento de convidados
 
-Cada participante acessa sua página por meio de um token individual e informa sua disponibilidade para os horários propostos.
+O proponente pode cadastrar participantes, organizar os convidados e acompanhar o gerenciamento da reunião.
+
+As operações administrativas exigem autenticação por token e sessão autorizada.
+
+![Gerenciamento de convidados](docs/imagens/03-gerenciamento-convidados.png)
+
+### 4. Registro de disponibilidade
+
+Cada participante acessa sua página individual e informa sua disponibilidade para os horários propostos.
 
 As respostas disponíveis são:
 
@@ -88,25 +96,25 @@ As respostas disponíveis são:
 
 Enquanto a reunião estiver aberta, o participante pode atualizar suas respostas.
 
-![Registro de disponibilidade](docs/imagens/03-disponibilidade.png)
+![Registro de disponibilidade](docs/imagens/04-disponibilidade.png)
 
-### 4. Resultados e classificação
+### 5. Resultados e classificação
 
-O sistema reúne as disponibilidades registradas e apresenta uma classificação dos horários.
+O sistema reúne as disponibilidades registradas e apresenta os horários classificados conforme as respostas dos participantes.
 
-A análise considera a quantidade de respostas SIM e, em caso de empate, as respostas TALVEZ, conforme a regra de classificação implementada.
+A análise considera a quantidade de respostas SIM e, em caso de empate, as respostas TALVEZ, conforme a regra implementada.
 
 Também são apresentadas as respostas NÃO e os participantes que ainda não registraram disponibilidade.
 
-![Resultados da reunião](docs/imagens/04-resultados.png)
+![Resultados da reunião](docs/imagens/05-resultados.png)
 
-### 5. Finalização da reunião
+### 6. Finalização da reunião
 
-Após analisar os resultados, o administrador pode selecionar o horário definitivo.
+Após analisar os resultados, o administrador escolhe o horário definitivo da reunião.
 
-Essa etapa encerra o processo de escolha e impede novas alterações na reunião finalizada.
+A finalização encerra o processo de escolha e impede novas alterações nas disponibilidades.
 
-![Finalização da reunião](docs/imagens/05-finalizacao.png)
+![Finalização da reunião](docs/imagens/06-finalizacao.png)
 
 ---
 
@@ -230,6 +238,13 @@ Agendamento-Reuniao/
 |
 |-- docs/
 |   |-- imagens/
+|   |   |-- 01-criacao-reuniao.png
+|   |   |-- 02-reuniao-criada.png
+|   |   |-- 03-gerenciamento-convidados.png
+|   |   |-- 04-disponibilidade.png
+|   |   |-- 05-resultados.png
+|   |   `-- 06-finalizacao.png
+|   |
 |   |-- instalacao-windows.md
 |   |-- configuracao-ambiente.md
 |   |-- seguranca-producao.md
@@ -294,7 +309,7 @@ As informações recebidas são verificadas no backend, conforme as regras de ne
 
 ### Proteção CSRF
 
-Operações sensíveis utilizam tokens associados à sessão para verificar a origem dos formulários enviados.
+Operações sensíveis utilizam tokens associados à sessão para validar os formulários enviados.
 
 ### Controle de sessões
 
@@ -402,13 +417,9 @@ Entre os cenários testados estão:
 
 ### Testes de integração
 
-Execute:
+Os testes de integração utilizam o banco `agendamento_reunioes_test`.
 
-```powershell
-mvn clean verify -Pintegracao
-```
-
-Antes da execução, configure:
+Primeiro, configure as variáveis de ambiente no PowerShell:
 
 ```powershell
 $env:APP_ENV = "test"
@@ -424,26 +435,33 @@ if ($null -eq $credencial) {
 }
 
 $env:DB_PASSWORD = $credencial.GetNetworkCredential().Password
-
 Remove-Variable credencial
+```
+
+Depois, execute:
+
+```powershell
+mvn clean verify -Pintegracao
 ```
 
 Os testes de integração verificam operações reais de persistência e regras envolvendo o banco de dados.
 
 **Importante:** utilize somente `agendamento_reunioes_test`. Esses testes podem criar e excluir registros.
 
-### Testes funcionais
+### Validação funcional
 
-Também foram verificados manualmente os principais fluxos no navegador:
+O projeto também passou por verificações manuais dos principais fluxos no navegador, incluindo:
 
-1. Criação de reunião.
-2. Autenticação administrativa.
-3. Cadastro de convidados.
-4. Registro de disponibilidade.
-5. Consulta e classificação dos resultados.
-6. Restrição de ações administrativas no acesso público.
-7. Finalização da reunião.
-8. Apresentação e funcionamento das páginas.
+- Criação de reuniões.
+- Autenticação administrativa.
+- Cadastro de convidados.
+- Registro de disponibilidades.
+- Consulta de resultados.
+- Restrições de acesso.
+- Finalização de reuniões.
+- Exibição e funcionamento das páginas.
+
+As capturas apresentadas na seção de demonstração ilustram as principais etapas de utilização.
 
 ---
 
@@ -552,7 +570,9 @@ target/agendamento-reuniao.war
 
 Copie o arquivo WAR gerado para a pasta `webapps` do Apache Tomcat 10.1.
 
-Inicie o Tomcat utilizando o ambiente em que as variáveis foram configuradas.
+Configure `JAVA_HOME` para apontar para a instalação do JDK 17.
+
+Inicie o Tomcat utilizando o ambiente em que as variáveis do banco de dados foram configuradas.
 
 ### 6. Acessar a aplicação
 
