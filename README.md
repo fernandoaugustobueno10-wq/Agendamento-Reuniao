@@ -1,180 +1,608 @@
 
-# Agendamento de Reuniões
+# 📅 Agendamento de Reuniões
 
-**Sistema web em Java para organizar reuniões a partir da disponibilidade dos participantes.**
+**Sistema web desenvolvido em Java para organizar reuniões a partir da disponibilidade dos participantes.**
 
 O proponente cadastra uma reunião, define possíveis datas e horários e convida outras pessoas. Cada participante registra sua disponibilidade individualmente, e o sistema organiza as respostas para apoiar a escolha do horário definitivo.
 
 Projeto desenvolvido na disciplina de **Linguagem de Programação Orientada a Objetos II (LPOO2)**, do curso de **Tecnologia em Análise e Desenvolvimento de Sistemas da Universidade Federal do Paraná (UFPR)**.
 
-## Funcionalidades
+---
 
-- **Criação de reuniões:** título, descrição, local, proponente e intervalo de datas.
-- **Geração automática de horários:** por **dia**, **períodos do dia** ou **intervalos de horas**, conforme a configuração da reunião.
+## 🚀 Funcionalidades
+
+- **Criação de reuniões:** cadastro de título, descrição, local, proponente e intervalo de datas.
+- **Geração automática de horários:** organização por dia, períodos do dia ou intervalos de horas, conforme a configuração da reunião.
 - **Gerenciamento de convidados:** cadastro de participantes e geração de links individuais.
-- **Registro de disponibilidade:** respostas **SIM**, **TALVEZ** e **NÃO**, com possibilidade de atualização enquanto a reunião estiver aberta.
-- **Apuração:** visualização e classificação dos horários conforme as respostas registradas.
-- **Finalização:** escolha de um horário definitivo, com bloqueio de alterações posteriores.
-- **Exclusão:** remoção de uma reunião e dos dados relacionados, mediante autorização e confirmação.
-- **Convites por e-mail:** simulação local e implementação de envio SMTP configurável.
+- **Registro de disponibilidade:** respostas SIM, TALVEZ e NÃO, com possibilidade de atualização enquanto a reunião estiver aberta.
+- **Apuração dos resultados:** visualização e classificação dos horários conforme as respostas registradas.
+- **Finalização da reunião:** escolha do horário definitivo, com bloqueio de alterações posteriores.
+- **Exclusão de reuniões:** remoção de uma reunião e dos registros relacionados, mediante autorização e confirmação.
+- **Convites por e-mail:** simulação de envio no ambiente local e implementação de envio SMTP configurável.
+- **Controle de acesso:** utilização de tokens públicos, tokens administrativos e sessões.
+- **Consulta pública de resultados:** visualização dos resultados mediante token público válido, sem acesso às operações administrativas.
 
-### Fluxo de utilização
+---
+
+## 🔄 Fluxo de utilização
 
 ```text
 Criar reunião
       |
+      v
 Gerar opções de horários
       |
-Cadastrar convidados e compartilhar convites
+      v
+Cadastrar convidados
       |
-Participantes respondem SIM / TALVEZ / NÃO
+      v
+Compartilhar os convites
       |
-Consultar resultados
+      v
+Participantes registram
+SIM / TALVEZ / NÃO
       |
-Definir horário final
+      v
+Consultar os resultados
+      |
+      v
+Escolher o horário definitivo
+      |
+      v
+Finalizar a reunião
 ```
 
-## Tecnologias
+O sistema permite acompanhar as disponibilidades registradas e comparar os horários disponíveis antes da definição final.
+
+Após a finalização, novas alterações são bloqueadas conforme as regras de negócio implementadas.
+
+---
+
+## 🖥️ Demonstração do sistema
+
+### 1. Criação de reuniões
+
+O proponente informa os dados da reunião, define o intervalo de datas e escolhe como os horários serão organizados.
+
+O sistema utiliza essas informações para gerar automaticamente as opções de horários.
+
+![Criação de reunião](docs/imagens/01-criacao-reuniao.png)
+
+### 2. Gerenciamento de convidados
+
+Após a criação da reunião, o proponente pode cadastrar participantes e organizar os convites.
+
+O acesso administrativo permite acompanhar os convidados cadastrados e realizar as operações de gerenciamento autorizadas.
+
+![Gerenciamento de convidados](docs/imagens/02-gerenciamento-convidados.png)
+
+### 3. Registro de disponibilidade
+
+Cada participante acessa sua página por meio de um token individual e informa sua disponibilidade para os horários propostos.
+
+As respostas disponíveis são:
+
+- **SIM:** o participante pode comparecer.
+- **TALVEZ:** o participante possui disponibilidade incerta.
+- **NÃO:** o participante não pode comparecer.
+
+Enquanto a reunião estiver aberta, o participante pode atualizar suas respostas.
+
+![Registro de disponibilidade](docs/imagens/03-disponibilidade.png)
+
+### 4. Resultados e classificação
+
+O sistema reúne as disponibilidades registradas e apresenta uma classificação dos horários.
+
+A análise considera a quantidade de respostas SIM e, em caso de empate, as respostas TALVEZ, conforme a regra de classificação implementada.
+
+Também são apresentadas as respostas NÃO e os participantes que ainda não registraram disponibilidade.
+
+![Resultados da reunião](docs/imagens/04-resultados.png)
+
+### 5. Finalização da reunião
+
+Após analisar os resultados, o administrador pode selecionar o horário definitivo.
+
+Essa etapa encerra o processo de escolha e impede novas alterações na reunião finalizada.
+
+![Finalização da reunião](docs/imagens/05-finalizacao.png)
+
+---
+
+## 🛠️ Tecnologias utilizadas
 
 | Tecnologia | Aplicação no projeto |
 | --- | --- |
 | **Java 17** | Lógica de negócio e backend |
-| **Jakarta Servlets + JSP/JSTL** | Requisições HTTP e páginas web |
-| **JDBC + MySQL 8** | Persistência relacional |
+| **Jakarta Servlets** | Processamento de requisições HTTP |
+| **JSP e JSTL** | Construção das páginas web |
+| **HTML, CSS e JavaScript** | Interface e interatividade |
+| **JDBC** | Comunicação com o banco de dados |
+| **MySQL 8** | Persistência relacional |
 | **Maven** | Dependências, testes e empacotamento WAR |
 | **Apache Tomcat 10.1** | Execução da aplicação web |
 | **JUnit 5** | Testes automatizados |
-| **Jakarta Mail / Angus Mail** | Integração de e-mail SMTP |
-| **Git + GitHub** | Versionamento e colaboração |
+| **Jakarta Mail / Angus Mail** | Integração SMTP |
+| **Git e GitHub** | Versionamento e colaboração |
+| **GitHub Actions** | Integração contínua |
 
-## Arquitetura
+---
 
-O projeto separa responsabilidades entre interface, controle das requisições, regras de negócio e persistência.
+## 🏗️ Arquitetura do sistema
 
-```text
-Navegador
-   |
-   v
-JSP (interface)
-   |
-   v
-Servlets (requisições HTTP)
-   |
-   v
-Services (validações e regras de negócio)
-   |
-   v
-DAOs JDBC (consultas parametrizadas)
-   |
-   v
-MySQL (armazenamento)
-```
-
-As classes em `model` representam os objetos do domínio; `util/Conexao.java` gerencia a abertura das conexões JDBC. A persistência usa **PreparedStatement**, e operações relacionadas utilizam **transações** para preservar a consistência dos dados.
-
-### Estrutura principal
+O projeto utiliza uma **arquitetura em camadas**, separando responsabilidades entre apresentação, controle de requisições, regras de negócio e persistência.
 
 ```text
-banco/                       Scripts SQL
-src/main/java/br/ufpr/tads/agendamento/
-  model/                     Entidades e enumerações
-  dao/                       Interfaces e implementações JDBC
-  service/                   Regras de negócio
-  servlet/                   Controladores HTTP
-  security/                  Recursos de segurança
-  util/                      Conexão e utilitários
-src/main/webapp/             JSP, CSS, JavaScript e configuração web
-src/test/java/               Testes automatizados
-docs/                        Documentação técnica
-scripts/                     Verificações e validações
-pom.xml                      Configuração Maven
+         Navegador
+             |
+             v
+       JSP / HTML / CSS
+             |
+             v
+          Servlets
+             |
+             v
+          Services
+             |
+             v
+        DAO / JDBC
+             |
+             v
+           MySQL
 ```
 
-## Qualidade e segurança
+### Camada de apresentação
 
-A implementação contempla validação de entradas no backend, consultas SQL parametrizadas, separação entre tokens individuais e administrativos, controle de sessão e proteção CSRF em operações sensíveis. Também utiliza transações e verificações de integridade para evitar operações inconsistentes.
+Responsável pela interface utilizada pelos participantes e administradores.
 
-As credenciais do MySQL e do SMTP são obtidas de **variáveis de ambiente**, sem necessidade de colocá-las no código-fonte. O ambiente `production` possui regras adicionais de configuração, descritas em [`docs/seguranca-producao.md`](docs/seguranca-producao.md).
+As páginas JSP apresentam os formulários, as informações das reuniões, os horários e os resultados.
 
-> **Nota:** as verificações locais não equivalem a uma auditoria de segurança de produção. Uma publicação pública exige configuração adequada de HTTPS, banco de dados, certificados, permissões e proteção dos tokens.
+### Camada de controle
 
-## Testes
+Os Servlets recebem as requisições HTTP, identificam a operação solicitada e encaminham o processamento para os serviços correspondentes.
 
-Na última validação local, o projeto apresentou **39 testes unitários aprovados, sem falhas ou erros**, com **BUILD SUCCESS** e geração do arquivo WAR.
+Também participam do controle de sessão, autenticação e validação das requisições.
+
+### Camada de serviço
+
+As classes Service concentram as principais regras de negócio.
+
+Entre suas responsabilidades estão:
+
+- Criação e validação de reuniões.
+- Geração de horários.
+- Cadastro de participantes.
+- Registro de disponibilidades.
+- Classificação dos resultados.
+- Finalização e exclusão de reuniões.
+- Verificação de regras e restrições.
+
+### Camada de persistência
+
+A camada DAO é responsável pela comunicação com o MySQL.
+
+O projeto utiliza JDBC e consultas parametrizadas com `PreparedStatement`.
+
+As operações relacionadas podem compartilhar conexões e utilizar transações para preservar a consistência dos registros.
+
+### Camada de modelo
+
+As classes Model representam as entidades e os conceitos utilizados pelo sistema.
+
+Entre elas:
+
+- `Reuniao`
+- `Participante`
+- `Horario`
+- `Disponibilidade`
+- `ResultadoHorario`
+
+---
+
+## 📁 Estrutura principal do projeto
+
+```text
+Agendamento-Reuniao/
+|
+|-- banco/
+|   |-- schema.sql
+|   |-- schema_teste.sql
+|
+|-- src/
+|   |-- main/
+|   |   |-- java/
+|   |   |   `-- br/ufpr/tads/agendamento/
+|   |   |       |-- model/
+|   |   |       |-- dao/
+|   |   |       |-- service/
+|   |   |       |-- servlet/
+|   |   |       |-- security/
+|   |   |       `-- util/
+|   |   |
+|   |   `-- webapp/
+|   |       |-- WEB-INF/
+|   |       |   `-- views/
+|   |       `-- assets/
+|   |
+|   `-- test/
+|       `-- java/
+|
+|-- docs/
+|   |-- imagens/
+|   |-- instalacao-windows.md
+|   |-- configuracao-ambiente.md
+|   |-- seguranca-producao.md
+|   |-- validacao-commit23.md
+|   `-- revisao-qualidade.md
+|
+|-- scripts/
+|
+|-- .github/
+|   `-- workflows/
+|       `-- java-ci.yml
+|
+|-- pom.xml
+`-- README.md
+```
+
+---
+
+## 🗄️ Banco de dados
+
+O sistema utiliza o **MySQL 8** para armazenar as informações das reuniões e disponibilidades.
+
+O banco principal é:
+
+`agendamento_reunioes`
+
+As principais tabelas incluem:
+
+| Tabela | Responsabilidade |
+| --- | --- |
+| `reuniao` | Armazena as reuniões cadastradas |
+| `participante` | Armazena os convidados e seus dados |
+| `horario` | Armazena os horários propostos |
+| `disponibilidade` | Registra as respostas dos participantes |
+| `reuniao_finalizacao` | Registra a definição do horário final |
+
+O projeto também disponibiliza scripts SQL para criação e preparação das estruturas necessárias.
+
+### Banco de testes
+
+Os testes de integração utilizam exclusivamente:
+
+`agendamento_reunioes_test`
+
+Esse banco é separado do principal para permitir a execução de testes sem modificar os dados de uso normal.
+
+---
+
+## 🔐 Qualidade e segurança
+
+O projeto incorpora mecanismos para reduzir riscos comuns em aplicações web.
+
+### Consultas SQL parametrizadas
+
+A camada de persistência utiliza `PreparedStatement`, separando os valores fornecidos pelos usuários das instruções SQL.
+
+Essa abordagem contribui para prevenir SQL Injection.
+
+### Validação de entradas
+
+As informações recebidas são verificadas no backend, conforme as regras de negócio e as restrições das operações.
+
+### Proteção CSRF
+
+Operações sensíveis utilizam tokens associados à sessão para verificar a origem dos formulários enviados.
+
+### Controle de sessões
+
+O gerenciamento administrativo utiliza sessões HTTP.
+
+O sistema também implementa:
+
+- Renovação do identificador da sessão após autenticação administrativa.
+- Expiração de sessões.
+- Cookies com atributo `HttpOnly`.
+- Configuração `SameSite=Lax`.
+- Uso de cookies `Secure` no ambiente de produção.
+
+### Limitação de tentativas administrativas
+
+O acesso por token administrativo possui um mecanismo de limitação de tentativas.
+
+A implementação utiliza uma janela de 10 minutos e limita a quantidade de tentativas por origem.
+
+Quando o limite é ultrapassado, o sistema responde com HTTP 429 e informa um período de espera.
+
+### Separação dos tokens
+
+O sistema utiliza tokens com finalidades diferentes:
+
+- **Token público:** permite consultar os resultados da reunião.
+- **Token administrativo:** permite autenticar o gerenciamento da reunião.
+- **Token individual:** identifica o acesso do participante à sua disponibilidade.
+
+As consultas gerais de reuniões foram ajustadas para evitar recuperar desnecessariamente os tokens armazenados no banco.
+
+### Cabeçalhos HTTP
+
+A aplicação configura cabeçalhos de segurança, incluindo:
+
+- Content-Security-Policy.
+- Referrer-Policy.
+- X-Content-Type-Options.
+- Cache-Control.
+
+### Credenciais
+
+As credenciais do MySQL e do SMTP são obtidas de variáveis de ambiente.
+
+Não é necessário armazenar senhas diretamente no código-fonte.
+
+### Observações de segurança
+
+As melhorias implementadas reduzem riscos, mas não substituem uma auditoria completa de produção.
+
+Os tokens existentes ainda são armazenados em formato recuperável no banco de dados.
+
+Antes de uma implantação pública, devem ser avaliados mecanismos de proteção adicional, revogação de tokens, configuração HTTPS e permissões mínimas para o banco.
+
+O limitador de tentativas atual utiliza memória local e não substitui uma solução compartilhada para ambientes com múltiplas instâncias.
+
+Consulte:
+
+[Documentação de segurança de produção](docs/seguranca-producao.md)
+
+---
+
+## 🧪 Testes automatizados
+
+Na validação realizada em dezembro de 2026, o projeto apresentou:
+
+**68 testes automatizados aprovados, sem falhas ou erros.**
+
+| Categoria | Quantidade | Resultado |
+| --- | ---: | --- |
+| Testes unitários | 55 | Aprovados |
+| Testes de integração | 13 | Aprovados |
+| **Total** | **68** | **Aprovados** |
+
+A execução completa terminou com:
+
+```text
+Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+
+BUILD SUCCESS
+```
+
+### Testes unitários
+
+Execute:
 
 ```powershell
 mvn clean test
-mvn clean package
 ```
 
-Há também testes de integração e concorrência, que devem utilizar **exclusivamente** o banco `agendamento_reunioes_test`. As instruções estão em [`docs/validacao-commit23.md`](docs/validacao-commit23.md).
+Os testes verificam funcionalidades e comportamentos das diferentes camadas do sistema.
 
-## Como executar localmente
+Entre os cenários testados estão:
+
+- Geração automática de horários.
+- Validação de rotas.
+- Proteção de recursos.
+- Configuração de cookies.
+- Limitação de tentativas de acesso.
+- Regras de ambiente.
+- Comportamentos dos Servlets.
+- Recursos de acessibilidade.
+
+### Testes de integração
+
+Execute:
+
+```powershell
+mvn clean verify -Pintegracao
+```
+
+Antes da execução, configure:
+
+```powershell
+$env:APP_ENV = "test"
+$env:DB_NAME = "agendamento_reunioes_test"
+$env:EMAIL_MODE = "console"
+
+$env:DB_USER = Read-Host "Usuario do MySQL"
+
+$credencial = Get-Credential -UserName $env:DB_USER
+
+if ($null -eq $credencial) {
+    throw "Configuracao cancelada."
+}
+
+$env:DB_PASSWORD = $credencial.GetNetworkCredential().Password
+
+Remove-Variable credencial
+```
+
+Os testes de integração verificam operações reais de persistência e regras envolvendo o banco de dados.
+
+**Importante:** utilize somente `agendamento_reunioes_test`. Esses testes podem criar e excluir registros.
+
+### Testes funcionais
+
+Também foram verificados manualmente os principais fluxos no navegador:
+
+1. Criação de reunião.
+2. Autenticação administrativa.
+3. Cadastro de convidados.
+4. Registro de disponibilidade.
+5. Consulta e classificação dos resultados.
+6. Restrição de ações administrativas no acesso público.
+7. Finalização da reunião.
+8. Apresentação e funcionamento das páginas.
+
+---
+
+## ⚙️ Integração contínua — GitHub Actions
+
+O projeto possui um workflow de integração contínua configurado no GitHub Actions.
+
+A cada envio de alterações para a branch `main` ou abertura de um Pull Request direcionado a ela, o workflow executa:
+
+- Preparação do ambiente com Java 17.
+- Configuração do cache Maven.
+- Execução dos testes padrão.
+- Compilação e empacotamento da aplicação em WAR.
+
+Comando utilizado:
+
+```powershell
+mvn -B -ntp clean package
+```
+
+Os testes de integração que dependem do MySQL são executados separadamente, em ambiente de testes configurado.
+
+**Acompanhe as execuções:**
+
+[GitHub Actions — Agendamento de Reuniões](https://github.com/fernandoaugustobueno10-wq/Agendamento-Reuniao/actions)
+
+---
+
+## 💻 Como executar localmente
 
 ### Pré-requisitos
 
-- JDK 17 e Maven;
-- MySQL 8, acessível em `127.0.0.1:3306`;
-- Apache Tomcat 10.1;
+Para executar a aplicação, é necessário ter:
+
+- JDK 17.
+- Apache Maven.
+- MySQL 8.
+- Apache Tomcat 10.1.
 - Git.
 
-### 1. Clonar o projeto
+### 1. Clonar o repositório
+
+Abra o PowerShell:
 
 ```powershell
 git clone https://github.com/fernandoaugustobueno10-wq/Agendamento-Reuniao.git
+
 cd Agendamento-Reuniao
 ```
 
-### 2. Preparar o banco
+### 2. Preparar o banco de dados
 
-Execute o arquivo [`banco/schema.sql`](banco/schema.sql) no MySQL Workbench. Ele contém a estrutura do banco `agendamento_reunioes`.
+Abra o MySQL Workbench.
 
-### 3. Configurar o ambiente
+Execute o arquivo:
 
-No **mesmo PowerShell que será utilizado para iniciar o Tomcat**:
+`banco/schema.sql`
+
+Esse script contém a estrutura necessária para o banco principal:
+
+`agendamento_reunioes`
+
+### 3. Configurar as variáveis de ambiente
+
+No PowerShell que será utilizado para iniciar o Tomcat:
 
 ```powershell
 $env:APP_ENV = "development"
-$env:DB_NAME = "agendamento_reunioes"
-$env:DB_USER = "root"  # Apenas para desenvolvimento local
 
-$senha = Read-Host "Senha do MySQL" -AsSecureString
-$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $senha).Password
-Remove-Variable senha
+$env:DB_NAME = "agendamento_reunioes"
+
+$env:DB_USER = Read-Host "Usuario do MySQL"
+
+$credencial = Get-Credential -UserName $env:DB_USER
+
+if ($null -eq $credencial) {
+    throw "Configuracao cancelada."
+}
+
+$env:DB_PASSWORD = $credencial.GetNetworkCredential().Password
+
+Remove-Variable credencial
 
 $env:EMAIL_MODE = "console"
 ```
 
-O modo `console` **não envia e-mails reais**. Para uso em produção, configure um usuário de banco com permissões restritas e as demais variáveis conforme [`docs/configuracao-ambiente.md`](docs/configuracao-ambiente.md).
+O modo `console` permite testar o fluxo de convites sem realizar envios reais de e-mail.
 
-### 4. Compilar e implantar
+Em ambientes de produção, utilize um usuário MySQL com permissões restritas e configure adequadamente as variáveis SMTP, TLS e HTTPS.
+
+### 4. Compilar o projeto
+
+Na pasta do repositório, execute:
 
 ```powershell
 mvn clean package
 ```
 
-O arquivo `target/agendamento-reuniao.war` deve ser copiado para a pasta `webapps` do Tomcat 10.1. Inicie o Tomcat no ambiente configurado no passo anterior.
+Após a compilação, o Maven gera:
 
-Abra:
+```text
+target/agendamento-reuniao.war
+```
 
-**http://localhost:8080/agendamento-reuniao/reunioes/nova**
+### 5. Implantar no Tomcat
 
-Para o procedimento detalhado de instalação e atualização do WAR, consulte [`docs/instalacao-windows.md`](docs/instalacao-windows.md).
+Copie o arquivo WAR gerado para a pasta `webapps` do Apache Tomcat 10.1.
 
-## Documentação complementar
+Inicie o Tomcat utilizando o ambiente em que as variáveis foram configuradas.
+
+### 6. Acessar a aplicação
+
+Abra no navegador:
+
+http://localhost:8080/agendamento-reuniao/reunioes/nova
+
+O sistema estará disponível para criação de reuniões e utilização dos recursos implementados.
+
+Para informações mais detalhadas, consulte:
+
+[Guia de instalação no Windows](docs/instalacao-windows.md)
+
+---
+
+## 📖 Documentação complementar
+
+O repositório disponibiliza documentação adicional para instalação, configuração e compreensão da implementação.
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Instalação no Windows](docs/instalacao-windows.md) | MySQL, Maven e Tomcat |
-| [Configuração de ambiente](docs/configuracao-ambiente.md) | Credenciais e envio de e-mails |
+| [Instalação no Windows](docs/instalacao-windows.md) | Configuração do ambiente e implantação no Tomcat |
+| [Configuração de ambiente](docs/configuracao-ambiente.md) | Variáveis de ambiente e envio de e-mails |
 | [Segurança de produção](docs/seguranca-producao.md) | Restrições e cuidados de implantação |
-| [Validação do sistema](docs/validacao-commit23.md) | Testes automatizados e fluxo manual |
-| [Revisão de qualidade](docs/revisao-qualidade.md) | Organização e auditoria do repositório |
+| [Validação do sistema](docs/validacao-commit23.md) | Procedimentos de testes e validação |
+| [Revisão de qualidade](docs/revisao-qualidade.md) | Organização e verificações do projeto |
 | [Roteiro de apresentação](docs/roteiro-apresentacao.md) | Explicação técnica das funcionalidades |
 
-## Autores
+---
 
-- **Fernando Augusto Bueno Canquerini** — GRR20254201
-- **Matheus Gabriel Lino e Silva** — GRR20251192
+## 👨‍💻 Autores
 
-Desenvolvido como projeto acadêmico na **UFPR — Tecnologia em Análise e Desenvolvimento de Sistemas**.
+**Fernando Augusto Bueno Canquerini**  
+GRR20254201
+
+**Matheus Gabriel Lino e Silva**  
+GRR20251192
+
+Projeto acadêmico desenvolvido na **Universidade Federal do Paraná (UFPR)**, no curso de **Tecnologia em Análise e Desenvolvimento de Sistemas (TADS)**.
+
+---
+
+## 📌 Considerações finais
+
+O Sistema de Agendamento de Reuniões foi desenvolvido para aplicar conceitos de programação orientada a objetos, desenvolvimento web Java, arquitetura em camadas e persistência de dados relacionais.
+
+O projeto também permitiu trabalhar com regras de negócio, tratamento de requisições HTTP, controle de sessões, validação de entradas, segurança da informação, testes automatizados e integração contínua.
+
+A implementação demonstra a construção de uma aplicação web que integra interface, processamento, persistência e gerenciamento de reuniões de forma organizada.
+
+---
+
+**Repositório:** [Agendamento-Reuniao](https://github.com/fernandoaugustobueno10-wq/Agendamento-Reuniao)
